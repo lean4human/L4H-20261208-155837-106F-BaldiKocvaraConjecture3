@@ -24,6 +24,30 @@
           "value": "这一猜想询问，对于 BHC 条件数发散的每个多项式族，仅凭可行零点处的条件数能否控制最小 SOS 证书度数。"
         }
       },
+      "review": {
+        "boundary_cases": "The right filter ignores nonpositive parameters. The margin is 1 when there are no feasible zeros. Empty multiplier, tangent, or slack sets impose no component bound.",
+        "correspondence": {
+          "conclusion": "For that family there exists a positive exponent making the least SOS degree Big-O of the corresponding power of the BHC condition number.",
+          "correspondence": "IsLeast supplies membership and minimum degree. Supported normal coefficients and tangent Rayleigh quotients express the source BHC and its margin. Tendsto and IsBigO use the same right-sided filter.",
+          "definitions": "The frozen target implements feasibility, the least full weighted SOS degree, the boundary Hessian conditions, and the coefficient-normalized four-component margin.",
+          "hypotheses": "Fix the generators throughout the family. Every positive parameter gives a nonnegative BHC polynomial in the domain of sosdeg. Its BHC condition number diverges at zero from the right.",
+          "reviewer": "site-review-lcHb6L6j32zpvm6cvcIPtXZUlsjpyTCLK2WS-I-z5P4",
+          "scope": "The general Conjecture 3 of §2.4. Conjecture 1 uses additional global bounds. Conjecture 2 and the paragraph's specific optimal exponents concern named instance families.",
+          "source_statement": "Lorenzo Baldi and Michal Kočvara, arXiv:2612.07255v1, §2.4 p. 8, Conjecture 3. Its definitions are in §2.1 pp. 3–5."
+        },
+        "dependencies": "Pinned paper v1 §2.1 and §2.4. Frozen target imports only Mathlib. The companion refutation uses the pinned TrureTuring BoxCounterexample.result with a direct margin comparison.",
+        "domains": "Real polynomials in finitely many variables, a fixed finite generator tuple, positive real parameters, natural certificate caps and real positive exponent.",
+        "evidence": {
+          "audit_sha256": "5ec4dc1286e1808e8a8130fd37789ed2eb7210c264460420605e8b81e4d7195e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "187cfd9010357c9fcbbcefa567630d0db75dcead32f6d7e9cec8b2eaf6befebf"
+        },
+        "nonvacuity": "The counterexample box is nonempty and Archimedean, and the selected family has genuine finite SOS certificates for every ε > 0. Its exact conditioning diverges.",
+        "preparer": "site-publication-d0e110aaeb603d07aba50c334d3fd678c61eebe6",
+        "reviewer": "site-review-lcHb6L6j32zpvm6cvcIPtXZUlsjpyTCLK2WS-I-z5P4",
+        "source_sha256": "708352e0d9637953fee9e5e28af501fd1121ff3498b888b39fa75ff565d2f918",
+        "target_digest": "178f217fcc816e9b2d675d6f2a0e9be2a550b488d87893a410a70bae88ae7a6a"
+      },
       "source": {
         "authors": [
           "Lorenzo Baldi",
@@ -35,7 +59,7 @@
         "revision": "d0e110aaeb603d07aba50c334d3fd678c61eebe6",
         "sha256": "708352e0d9637953fee9e5e28af501fd1121ff3498b888b39fa75ff565d2f918"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "178f217fcc816e9b2d675d6f2a0e9be2a550b488d87893a410a70bae88ae7a6a"
     }
   }

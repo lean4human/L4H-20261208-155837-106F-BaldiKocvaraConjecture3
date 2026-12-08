@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constant generator 1 is accounted for by the unweighted term. Zero summands satisfy every natural cap.",
+      "clause": "least-sos-degree",
+      "conclusion": "The degree entering Big-O is the minimum of the actual certificate caps, in full polynomial degree.",
+      "definitions": "Q_d(g) is represented by equality with a sum of weighted SOS and a bound on the total degree of each full summand.",
+      "dependencies": "arXiv:2612.07255v1 §2.1 pp. 3–4. Lean uses Mathlib IsSumSq, totalDegree, and IsLeast.",
+      "hypotheses": "Section 2.1 defines sosdeg on Q(g). IsLeast in the target supplies a certificate at the claimed degree and compares it with every other cap.",
+      "nonvacuity": "The fixed box in the TrureTuring refutation has finite certificates throughout its positive parameter domain.",
+      "quantifiers": "The natural cap is tested against one SOS multiplier per member of the fixed finite generator tuple, with an extra unweighted SOS for g₀ = 1.",
+      "scope_and_credit": "Baldi and Kočvara's least-degree definition applies to the original conjecture. Marshall's theorem provides membership in its Archimedean setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "J may be empty. When the tangent space is zero, there is no nonzero tangent vector to test.",
+      "clause": "boundary-hessian",
+      "conclusion": "The Hessian of f minus the multiplier-weighted generators is positive on every nonzero tangent vector.",
+      "definitions": "Injectivity of the normal map on vectors supported on J expresses full column rank. Tangency is annihilation by each selected normal. Coordinate derivatives of polynomial evaluations compute the gradient and Hessian.",
+      "dependencies": "arXiv:2612.07255v1 §2.1 p. 4 Definition 1. Mathlib supplies real derivatives, finite sums and real-polynomial evaluation.",
+      "hypotheses": "The polynomial is nonnegative on the entire feasible set. Every selected generator vanishes at the zero, every selected multiplier is positive, and the weighted normal sum equals the gradient.",
+      "nonvacuity": "The fixed box example has the origin as its sole feasible zero, with one active normal and positive curvature in its tangent plane.",
+      "quantifiers": "Every feasible zero has its own subset of active indices and its own multiplier.",
+      "scope_and_credit": "Faithful to the authors' selected active subsets. A subset need not contain every active generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No zeros gives margin 1. Empty unit spheres, multiplier sets and slack sets impose no bound. Inserting 0 records the zero lower endpoint. Under BHC the feasible zeros are isolated and form a finite semialgebraic set, so the reciprocal is positive and finite. If f is zero and BHC holds at a feasible zero, the normalized components are empty.",
+      "clause": "conditioning",
+      "conclusion": "Taking the supremum of common lower bounds yields the capped min over zeros, max over admissible subsets and min of components. The conditioning is its reciprocal.",
+      "definitions": "On unit supported coefficient vectors, the norm of the normal image has minimum equal to the smallest singular value. On unit tangent vectors the Hessian form has minimum equal to the smallest compressed eigenvalue. The two normalized bounds are expressed by multiplying by the coefficient ℓ¹ norm. Inactive slack is tested at every nonactive index.",
+      "dependencies": "arXiv:2612.07255v1 §2.1 pp. 4–5. Use the variational formulas for singular values and symmetric eigenvalues, the Euclidean unit sphere and the monomial coefficient sum.",
+      "hypotheses": "Admissible subsets satisfy the active, rank and multiplier conditions. The positive Hessian witness ensures a positive margin at each feasible zero under BHC.",
+      "nonvacuity": "On the fixed box the sole admissible subset at the origin has one multiplier, two tangent coordinates and inactive slacks. Direct computation gives margin min(1,2ε)/‖f‖₁.",
+      "quantifiers": "For a common bound in [0,1], at each feasible zero choose an admissible subset and require each of the four component inequalities there.",
+      "scope_and_credit": "The four local factors are those of Baldi and Kočvara. The additional global growth invariant in Conjecture 1 is a separate input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values outside ε > 0 play no role. No continuity or other regularity of the parameterization is assumed in §2.4. The least-degree requirement expresses the domain from §2.1.",
+      "clause": "family-and-bound",
+      "conclusion": "For the given family there exists a > 0 and an ordinary Big-O bound by the conditioning raised to a. This gives positive C and r and the degree bound throughout 0 < ε < r.",
+      "definitions": "The arbitrary real-indexed Lean functions represent a family on positive reals and its least-degree values. The filter 𝓝[>] 0 is the right-sided neighborhood, and the natural degree is cast to ℝ in Big-O.",
+      "dependencies": "arXiv:2612.07255v1 §2.4 p. 8 Conjecture 3 and §2.1 pp. 3–5. Lean uses Mathlib's Tendsto, Real.rpow, and Asymptotics.IsBigO.",
+      "hypotheses": "Every positive member satisfies nonnegativity and BHC and has its least genuine certificate degree. Conditioning tends to positive infinity on the right-sided filter.",
+      "nonvacuity": "The fixed Archimedean box family satisfies every hypothesis for all positive parameters and has an unbounded condition number. One family violates every proposed triple a,C,r.",
+      "quantifiers": "First choose the finite generator tuple and the whole family. The hypotheses apply for every positive real parameter. A positive real exponent is existential and can depend on the given family.",
+      "scope_and_credit": "Lorenzo Baldi and Michal Kočvara proposed this family-wide conjecture in 2026. TrureTuring supplied the refutation. The instance-specific optimal exponent claims in the next paragraph have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "187cfd9010357c9fcbbcefa567630d0db75dcead32f6d7e9cec8b2eaf6befebf",
+  "repository": "lean4human/L4H-20261208-155837-106F-BaldiKocvaraConjecture3",
+  "reviewer_operation": "site-review-lcHb6L6j32zpvm6cvcIPtXZUlsjpyTCLK2WS-I-z5P4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover the certificate domain and minimum, Definition 1, all components of the BHC condition number, and the quantifier order of the complete Conjecture 3. The PDF and HTML v1 agree on the original claim and authors. The bilingual publication request and frozen English manuscript preserve the same mathematical content. The registered Lean bytes and the preparation Lean bytes match the review digest. The box counterexample also meets the Archimedean and nonempty conditions used in §2.1.",
+  "source_digest": "708352e0d9637953fee9e5e28af501fd1121ff3498b888b39fa75ff565d2f918",
+  "target_id": "proposition"
+}
