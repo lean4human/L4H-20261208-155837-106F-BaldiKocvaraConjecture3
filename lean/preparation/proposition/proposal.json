@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $f\\in Q(g)$, $\\operatorname{sosdeg}_g(f)$ is the least integer $d\\ge0$ for which such a representation has $\\deg(\\sigma_jg_j)\\le d$ for all $j=0,\\ldots,m$.",
+      "id": "least-sos-degree",
+      "lean_fragment": "def bkPutinarAtMost {n m : ℕ} (g : Fin m → BKPoly n) (d : ℕ) (p : BKPoly n) : Prop :=\n  ∃ (s₀ : BKPoly n) (s : Fin m → BKPoly n),\n    IsSumSq s₀ ∧ (∀ j, IsSumSq (s j)) ∧\n      s₀.totalDegree ≤ d ∧ (∀ j, (s j * g j).totalDegree ≤ d) ∧\n      p = s₀ + ∑ j, s j * g j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "BHC requires that at every feasible zero some admissible $J$ has a positive definite Lagrangian Hessian on $\\ker A_J^\\mathsf T$.",
+      "id": "boundary-hessian",
+      "lean_fragment": "def bkAdmissible {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n) (x : BKPoint n)\n    (J : Finset (Fin m)) (multiplier : BKPoint m) : Prop :=\n  (∀ j ∈ J, eval x (g j) = 0) ∧\n    (∀ w, bkSupported J w → bkNormal g x J w = 0 → w = 0) ∧\n    bkSupported J multiplier ∧ (∀ j ∈ J, 0 < multiplier j) ∧ bkNormal g x J multiplier = bkGradient p x\n\ndef bkTangent {n m : ℕ} (g : Fin m → BKPoly n) (x : BKPoint n)\n    (J : Finset (Fin m)) (v : BKPoint n) : Prop :=\n  ∀ j ∈ J, (∑ i, bkGradient (g j) x i * v i) = 0\n\nnoncomputable def bkHessianForm {n : ℕ} (p : BKPoly n) (x v : BKPoint n) : ℝ :=\n  ∑ i, ∑ j, v i * bkHessian p x i j * v j\n\ndef bkBoundaryHessian {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n) : Prop :=\n  (∀ x, bkFeasible g x → 0 ≤ eval x p) ∧\n    ∀ x ∈ bkZeros g p, ∃ J multiplier, bkAdmissible g p x J multiplier ∧\n      ∀ v, bkTangent g x J v → v ≠ 0 → 0 < bkHessianForm (bkLagrangian g p J multiplier) x v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An empty minimum is $+\\infty$ and an empty maximum is $0$.",
+      "id": "conditioning",
+      "lean_fragment": "def bkLocalMarginAtLeast {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n)\n    (x : BKPoint n) (J : Finset (Fin m)) (multiplier : BKPoint m) (b : ℝ) : Prop :=\n  (∀ w, bkSupported J w → bkSquaredNorm w = 1 →\n    b ≤ Real.sqrt (bkSquaredNorm (bkNormal g x J w))) ∧\n  (∀ j ∈ J, b * bkCoeffL1 p ≤ multiplier j) ∧\n  (∀ v, bkTangent g x J v → bkSquaredNorm v = 1 →\n    b * bkCoeffL1 p ≤ bkHessianForm (bkLagrangian g p J multiplier) x v) ∧\n  (∀ j, eval x (g j) ≠ 0 → b ≤ eval x (g j))\n\ndef bkMarginBounds {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n) : Set ℝ :=\n  {b | 0 ≤ b ∧ b ≤ 1 ∧\n    ∀ x ∈ bkZeros g p, ∃ J multiplier, bkAdmissible g p x J multiplier ∧\n      bkLocalMarginAtLeast g p x J multiplier b}\n\n/-- The capped BHC margin as the supremum of simultaneous lower bounds. -/\nnoncomputable def bkBeta {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n) : ℝ :=\n  sSup (insert 0 (bkMarginBounds g p))\n\nnoncomputable def bkKappa {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n) : ℝ :=\n  1 / bkBeta g p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)\\to+\\infty$ as $\\varepsilon\\to0^+$, must there exist a real exponent $a>0$ such that",
+      "id": "family-and-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (g : Fin m → BKPoly n) (f : ℝ → BKPoly n) (degree : ℝ → ℕ),\n    (∀ ε : ℝ, 0 < ε → bkBoundaryHessian g (f ε) ∧\n      IsLeast {d : ℕ | bkPutinarAtMost g d (f ε)} (degree ε)) →\n    Tendsto (fun ε => bkKappa g (f ε)) (𝓝[>] (0 : ℝ)) atTop →\n    ∃ a : ℝ, 0 < a ∧\n      Asymptotics.IsBigO (𝓝[>] (0 : ℝ)) (fun ε => (degree ε : ℝ))\n        (fun ε => bkKappa g (f ε) ^ a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d0e110aaeb603d07aba50c334d3fd678c61eebe6",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 3 asks for a family-dependent positive exponent. TrureTuring supplies a fixed Archimedean box family with finite least degrees and arbitrarily small violations of every such power bound.",
+      "credit": "Lorenzo Baldi and Michal Kočvara posed Conjecture 3 in arXiv:2612.07255v1 (2026), §2.4, p. 8. The formal counterexample is credited to TrureTuring at 04381babe019ea5fedd5b1f763512b3abfc10ef7.",
+      "motivation": "Can conditioning measured at the feasible zeros by itself bound the SOS certificate degree by some power along each family with diverging conditioning?",
+      "statement": "Fix a tuple of real polynomial generators $g=(g_1,\\ldots,g_m)$. Consider a family $f^{(\\varepsilon)}$ indexed by all positive real $\\varepsilon$. Suppose every $f^{(\\varepsilon)}$ is nonnegative on $S(g)$, satisfies the boundary Hessian conditions (BHC), and belongs to the domain of $\\operatorname{sosdeg}_g$. If $\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)\\to+\\infty$ as $\\varepsilon\\to0^+$, must there exist a real exponent $a>0$ such that\n$$\n\\operatorname{sosdeg}_g(f^{(\\varepsilon)})\n= O\\!\\left(\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)^a\\right)\n\\quad (\\varepsilon\\to 0^+)?\n$$\nEquivalently, can one choose $a,C,r>0$, depending on the family, so that the degree is at most $C\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)^a$ for every $0<\\varepsilon<r$?",
+      "title": "Baldi–Kočvara Conjecture 3 on polynomial SOS degree bounds from BHC conditioning"
+    },
+    "zh": {
+      "contribution": "猜想 3 允许指数依赖给定多项式族。TrureTuring 构造了固定阿基米德盒上的一个多项式族，逐点有有限的最小证书度数，并在任意小的正参数区间内违反每一个这样的幂上界。",
+      "credit": "Lorenzo Baldi 和 Michal Kočvara 于 2026 年在 arXiv:2612.07255v1 第 2.4 节第 8 页提出猜想 3。形式化反例来自固定提交 04381babe019ea5fedd5b1f763512b3abfc10ef7 的 TrureTuring。",
+      "motivation": "对于 BHC 条件数发散的多项式族，仅凭可行零点处的条件数，能否给出最小 SOS 证书度数的幂上界？",
+      "statement": "固定一组实多项式生成元 $g=(g_1,\\ldots,g_m)$。设 $f^{(\\varepsilon)}$ 是以所有正实数 $\\varepsilon$ 为参数的多项式族。假设每个 $f^{(\\varepsilon)}$ 在 $S(g)$ 上非负，满足边界 Hessian 条件（BHC），并且处于 $\\operatorname{sosdeg}_g$ 的定义域。若 $\\varepsilon\\to0^+$ 时 $\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)\\to+\\infty$，是否必有实指数 $a>0$ 使得\n$$\n\\operatorname{sosdeg}_g(f^{(\\varepsilon)})\n= O\\!\\left(\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)^a\\right)\n\\quad (\\varepsilon\\to 0^+)?\n$$\n等价地，是否可选取依赖于该族的 $a,C,r>0$，使每个 $0<\\varepsilon<r$ 的 SOS 度数都至多为 $C\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)^a$？",
+      "title": "Baldi–Kočvara 猜想 3：边界 Hessian 条件数给出的 SOS 度数幂上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-155837-106F-BaldiKocvaraConjecture3",
+  "review_scope": {
+    "boundary_cases": "The right filter ignores nonpositive parameters. The margin is 1 when there are no feasible zeros. Empty multiplier, tangent, or slack sets impose no component bound.",
+    "correspondence": {
+      "conclusion": "For that family there exists a positive exponent making the least SOS degree Big-O of the corresponding power of the BHC condition number.",
+      "correspondence": "IsLeast supplies membership and minimum degree. Supported normal coefficients and tangent Rayleigh quotients express the source BHC and its margin. Tendsto and IsBigO use the same right-sided filter.",
+      "definitions": "The frozen target implements feasibility, the least full weighted SOS degree, the boundary Hessian conditions, and the coefficient-normalized four-component margin.",
+      "hypotheses": "Fix the generators throughout the family. Every positive parameter gives a nonnegative BHC polynomial in the domain of sosdeg. Its BHC condition number diverges at zero from the right.",
+      "reviewer": "site-review-lcHb6L6j32zpvm6cvcIPtXZUlsjpyTCLK2WS-I-z5P4",
+      "scope": "The general Conjecture 3 of §2.4. Conjecture 1 uses additional global bounds. Conjecture 2 and the paragraph's specific optimal exponents concern named instance families.",
+      "source_statement": "Lorenzo Baldi and Michal Kočvara, arXiv:2612.07255v1, §2.4 p. 8, Conjecture 3. Its definitions are in §2.1 pp. 3–5."
+    },
+    "dependencies": "Pinned paper v1 §2.1 and §2.4. Frozen target imports only Mathlib. The companion refutation uses the pinned TrureTuring BoxCounterexample.result with a direct margin comparison.",
+    "domains": "Real polynomials in finitely many variables, a fixed finite generator tuple, positive real parameters, natural certificate caps and real positive exponent.",
+    "nonvacuity": "The counterexample box is nonempty and Archimedean, and the selected family has genuine finite SOS certificates for every ε > 0. Its exact conditioning diverges.",
+    "preparer": "site-publication-d0e110aaeb603d07aba50c334d3fd678c61eebe6",
+    "reviewer": "site-review-lcHb6L6j32zpvm6cvcIPtXZUlsjpyTCLK2WS-I-z5P4",
+    "source_sha256": "708352e0d9637953fee9e5e28af501fd1121ff3498b888b39fa75ff565d2f918",
+    "target_digest": "178f217fcc816e9b2d675d6f2a0e9be2a550b488d87893a410a70bae88ae7a6a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lorenzo Baldi",
+      "Michal Kočvara"
+    ],
+    "locator": "arXiv:2612.07255v1, §2.4, p. 8, Conjecture 3. Definitions in §2.1, pp. 3–5.",
+    "path": "README.md",
+    "prior_credit": "Baldi and Kočvara proposed the family-wide bound in 2026. TrureTuring supplied a formal refutation using a single family defined at every positive parameter on a fixed Archimedean box.",
+    "revision": "d0e110aaeb603d07aba50c334d3fd678c61eebe6",
+    "sha256": "708352e0d9637953fee9e5e28af501fd1121ff3498b888b39fa75ff565d2f918"
+  },
+  "source_digest": "708352e0d9637953fee9e5e28af501fd1121ff3498b888b39fa75ff565d2f918",
+  "sources": {
+    "README.md": {
+      "sha256": "708352e0d9637953fee9e5e28af501fd1121ff3498b888b39fa75ff565d2f918"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Degrees\nimport Mathlib.Algebra.Ring.SumsOfSquares\nimport Mathlib.Analysis.Calculus.Deriv.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Analysis.Asymptotics.Defs\n\nopen MvPolynomial Filter\nopen scoped BigOperators Topology\n\nabbrev BKPoly (n : ℕ) := MvPolynomial (Fin n) ℝ\nabbrev BKPoint (n : ℕ) := Fin n → ℝ\n\ndef bkFeasible {n m : ℕ} (g : Fin m → BKPoly n) (x : BKPoint n) : Prop :=\n  ∀ j, 0 ≤ eval x (g j)\n\ndef bkZeros {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n) : Set (BKPoint n) :=\n  {x | bkFeasible g x ∧ eval x p = 0}\n\ndef bkPutinarAtMost {n m : ℕ} (g : Fin m → BKPoly n) (d : ℕ) (p : BKPoly n) : Prop :=\n  ∃ (s₀ : BKPoly n) (s : Fin m → BKPoly n),\n    IsSumSq s₀ ∧ (∀ j, IsSumSq (s j)) ∧\n      s₀.totalDegree ≤ d ∧ (∀ j, (s j * g j).totalDegree ≤ d) ∧\n      p = s₀ + ∑ j, s j * g j\n\nnoncomputable def bkCoeffL1 {n : ℕ} (p : BKPoly n) : ℝ :=\n  ∑ α ∈ p.support, |p.coeff α|\n\nnoncomputable def bkGradient {n : ℕ} (p : BKPoly n) (x : BKPoint n) : BKPoint n :=\n  fun i => deriv (fun t => eval (Function.update x i t) p) (x i)\n\nnoncomputable def bkHessian {n : ℕ} (p : BKPoly n) (x : BKPoint n) (i j : Fin n) : ℝ :=\n  deriv (fun t => bkGradient p (Function.update x i t) j) (x i)\n\nnoncomputable def bkLagrangian {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n)\n    (J : Finset (Fin m)) (multiplier : BKPoint m) : BKPoly n :=\n  p - ∑ j ∈ J, C (multiplier j) * g j\n\ndef bkSupported {m : ℕ} (J : Finset (Fin m)) (w : BKPoint m) : Prop :=\n  ∀ j ∉ J, w j = 0\n\nnoncomputable def bkNormal {n m : ℕ} (g : Fin m → BKPoly n) (x : BKPoint n)\n    (J : Finset (Fin m)) (w : BKPoint m) : BKPoint n :=\n  ∑ j ∈ J, w j • bkGradient (g j) x\n\ndef bkAdmissible {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n) (x : BKPoint n)\n    (J : Finset (Fin m)) (multiplier : BKPoint m) : Prop :=\n  (∀ j ∈ J, eval x (g j) = 0) ∧\n    (∀ w, bkSupported J w → bkNormal g x J w = 0 → w = 0) ∧\n    bkSupported J multiplier ∧ (∀ j ∈ J, 0 < multiplier j) ∧ bkNormal g x J multiplier = bkGradient p x\n\ndef bkTangent {n m : ℕ} (g : Fin m → BKPoly n) (x : BKPoint n)\n    (J : Finset (Fin m)) (v : BKPoint n) : Prop :=\n  ∀ j ∈ J, (∑ i, bkGradient (g j) x i * v i) = 0\n\nnoncomputable def bkHessianForm {n : ℕ} (p : BKPoly n) (x v : BKPoint n) : ℝ :=\n  ∑ i, ∑ j, v i * bkHessian p x i j * v j\n\ndef bkBoundaryHessian {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n) : Prop :=\n  (∀ x, bkFeasible g x → 0 ≤ eval x p) ∧\n    ∀ x ∈ bkZeros g p, ∃ J multiplier, bkAdmissible g p x J multiplier ∧\n      ∀ v, bkTangent g x J v → v ≠ 0 → 0 < bkHessianForm (bkLagrangian g p J multiplier) x v\n\nnoncomputable def bkSquaredNorm {n : ℕ} (v : BKPoint n) : ℝ :=\n  ∑ i, v i ^ 2\n\n/-- A common lower bound for the four local margins at an admissible subset.\nEmpty unit spheres and minima impose no bound. -/\ndef bkLocalMarginAtLeast {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n)\n    (x : BKPoint n) (J : Finset (Fin m)) (multiplier : BKPoint m) (b : ℝ) : Prop :=\n  (∀ w, bkSupported J w → bkSquaredNorm w = 1 →\n    b ≤ Real.sqrt (bkSquaredNorm (bkNormal g x J w))) ∧\n  (∀ j ∈ J, b * bkCoeffL1 p ≤ multiplier j) ∧\n  (∀ v, bkTangent g x J v → bkSquaredNorm v = 1 →\n    b * bkCoeffL1 p ≤ bkHessianForm (bkLagrangian g p J multiplier) x v) ∧\n  (∀ j, eval x (g j) ≠ 0 → b ≤ eval x (g j))\n\ndef bkMarginBounds {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n) : Set ℝ :=\n  {b | 0 ≤ b ∧ b ≤ 1 ∧\n    ∀ x ∈ bkZeros g p, ∃ J multiplier, bkAdmissible g p x J multiplier ∧\n      bkLocalMarginAtLeast g p x J multiplier b}\n\n/-- The capped BHC margin as the supremum of simultaneous lower bounds. -/\nnoncomputable def bkBeta {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n) : ℝ :=\n  sSup (insert 0 (bkMarginBounds g p))\n\nnoncomputable def bkKappa {n m : ℕ} (g : Fin m → BKPoly n) (p : BKPoly n) : ℝ :=\n  1 / bkBeta g p\n\n/-- Baldi–Kočvara Conjecture 3. On the domain of the SOS degree, record its\nvalues by the least-cap relation. The right filter uses only positive parameters. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) (g : Fin m → BKPoly n) (f : ℝ → BKPoly n) (degree : ℝ → ℕ),\n    (∀ ε : ℝ, 0 < ε → bkBoundaryHessian g (f ε) ∧\n      IsLeast {d : ℕ | bkPutinarAtMost g d (f ε)} (degree ε)) →\n    Tendsto (fun ε => bkKappa g (f ε)) (𝓝[>] (0 : ℝ)) atTop →\n    ∃ a : ℝ, 0 < a ∧\n      Asymptotics.IsBigO (𝓝[>] (0 : ℝ)) (fun ε => (degree ε : ℝ))\n        (fun ε => bkKappa g (f ε) ^ a)\n",
+    "state": "preparing",
+    "target_digest": "178f217fcc816e9b2d675d6f2a0e9be2a550b488d87893a410a70bae88ae7a6a"
+  },
+  "target_id": "proposition"
+}
