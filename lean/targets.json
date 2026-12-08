@@ -9,5 +9,34 @@
   "harness_revision": "abebdce16014650a62b105edfc9566425543bd7f",
   "repository": "lean4human/L4H-20261208-155837-106F-BaldiKocvaraConjecture3",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a tuple of real polynomial generators $g=(g_1,\\ldots,g_m)$. Consider a family $f^{(\\varepsilon)}$ indexed by all positive real $\\varepsilon$. Suppose every $f^{(\\varepsilon)}$ is nonnegative on $S(g)$, satisfies the boundary Hessian conditions (BHC), and belongs to the domain of $\\operatorname{sosdeg}_g$. If $\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)\\to+\\infty$ as $\\varepsilon\\to0^+$, must there exist a real exponent $a>0$ such that\n$$\n\\operatorname{sosdeg}_g(f^{(\\varepsilon)})\n= O\\!\\left(\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)^a\\right)\n\\quad (\\varepsilon\\to 0^+)?\n$$\nEquivalently, can one choose $a,C,r>0$, depending on the family, so that the degree is at most $C\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)^a$ for every $0<\\varepsilon<r$?",
+          "title": "Baldi–Kočvara Conjecture 3 on polynomial SOS degree bounds from BHC conditioning",
+          "value": "The conjecture asks whether conditioning measured at the feasible zeros alone controls the least SOS certificate degree along every family with diverging BHC conditioning."
+        },
+        "zh": {
+          "statement": "固定一组实多项式生成元 $g=(g_1,\\ldots,g_m)$。设 $f^{(\\varepsilon)}$ 是以所有正实数 $\\varepsilon$ 为参数的多项式族。假设每个 $f^{(\\varepsilon)}$ 在 $S(g)$ 上非负，满足边界 Hessian 条件（BHC），并且处于 $\\operatorname{sosdeg}_g$ 的定义域。若 $\\varepsilon\\to0^+$ 时 $\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)\\to+\\infty$，是否必有实指数 $a>0$ 使得\n$$\n\\operatorname{sosdeg}_g(f^{(\\varepsilon)})\n= O\\!\\left(\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)^a\\right)\n\\quad (\\varepsilon\\to 0^+)?\n$$\n等价地，是否可选取依赖于该族的 $a,C,r>0$，使每个 $0<\\varepsilon<r$ 的 SOS 度数都至多为 $C\\kappa_{\\mathrm{BHC}}(f^{(\\varepsilon)};g)^a$？",
+          "title": "Baldi–Kočvara 猜想 3：边界 Hessian 条件数给出的 SOS 度数幂上界",
+          "value": "这一猜想询问，对于 BHC 条件数发散的每个多项式族，仅凭可行零点处的条件数能否控制最小 SOS 证书度数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lorenzo Baldi",
+          "Michal Kočvara"
+        ],
+        "locator": "arXiv:2612.07255v1, §2.4, p. 8, Conjecture 3. Definitions in §2.1, pp. 3–5.",
+        "path": "README.md",
+        "prior_credit": "Baldi and Kočvara proposed the family-wide bound in 2026. TrureTuring supplied a formal refutation using a single family defined at every positive parameter on a fixed Archimedean box.",
+        "revision": "d0e110aaeb603d07aba50c334d3fd678c61eebe6",
+        "sha256": "708352e0d9637953fee9e5e28af501fd1121ff3498b888b39fa75ff565d2f918"
+      },
+      "state": "preparing",
+      "target_digest": "178f217fcc816e9b2d675d6f2a0e9be2a550b488d87893a410a70bae88ae7a6a"
+    }
+  }
 }
